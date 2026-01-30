@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="todo-container">
+                                                 <!-- fikk ai til å genegere meg den ikonen der -->
+        <h1>To-Do List 📋</h1>
+        <div class="add-task">
+            <input type="text" id="task-input" placeholder="Add your task" />
+            <button id="add-btn">Add</button>
+        </div>
+        <ul id="task-list">
+ 
+        </ul>
+    </div>
+
+    <script>
+
+        document.getElementById('add-btn').addEventListener('click', addTask);
+
+        function addTask() {
+            const taskInput = document.getElementById('task-input');
+            const taskText = taskInput.value.trim();
+            
+            if (taskText === '') return;  
+            
+
+            const taskItem = document.createElement('li');
+            taskItem.classList.add('task-item');
+            taskItem.innerHTML = `
+                <input type="checkbox" class="task-checkbox">
+                <span class="task-text">${taskText}</span>
+                <button class="delete-btn">✖</button>
+                <input type="time" class="task-clock">
+            `;
+            
+
+            document.getElementById('task-list').appendChild(taskItem);
+
+
+            taskInput.value = '';
+
+
+            taskItem.querySelector('.delete-btn').addEventListener('click', deleteTask);
+            taskItem.querySelector('.task-checkbox').addEventListener('change', markTaskComplete);
+        }
+
+        function deleteTask(event) {
+            event.target.closest('li').remove();  
+        }
+
+        function markTaskComplete(event) {
+            const taskText = event.target.closest('li').querySelector('.task-text');
+            if (event.target.checked) {
+                taskText.style.textDecoration = 'line-through';
+            } else {
+                taskText.style.textDecoration = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
